@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence-Constrained Business Opportunity Prioritization — Eduardo Paris Gonzalez</title>
+<style>
+  @page {
+    size: Letter;
+    margin: 0.68in 0.66in 0.72in;
+    @top-left {
+      content: "EVIDENCE-CONSTRAINED BUSINESS OPPORTUNITY PRIORITIZATION";
+      font-family: "Times New Roman", Times, serif;
+      font-size: 7.8pt;
+      letter-spacing: .03em;
+      color: #333;
+    }
+    @top-right {
+      content: "E. PARIS GONZALEZ";
+      font-family: "Times New Roman", Times, serif;
+      font-size: 7.8pt;
+      letter-spacing: .03em;
+      color: #333;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 8.5pt;
+      color: #222;
+    }
+  }
+  @page:first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    color: #111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10pt;
+    line-height: 1.17;
+    counter-reset: table figure algorithm;
+  }
+  a { color: inherit; text-decoration: none; }
+  .title-block {
+    text-align: center;
+    margin: 0 auto 11pt;
+    max-width: 7.0in;
+  }
+  h1 {
+    font-size: 18.5pt;
+    line-height: 1.08;
+    font-weight: 700;
+    margin: 0 0 7pt;
+  }
+  .subtitle {
+    font-size: 11.2pt;
+    font-style: italic;
+    margin-bottom: 9pt;
+  }
+  .author { font-size: 11pt; font-weight: 700; margin-bottom: 2pt; }
+  .affiliation { font-size: 9.5pt; margin-bottom: 2pt; }
+  .version { font-size: 8.8pt; color: #333; }
+  .abstract {
+    max-width: 7.0in;
+    margin: 0 auto 7pt;
+    font-size: 9.4pt;
+    line-height: 1.16;
+    text-align: justify;
+  }
+  .abstract .label, .keywords .label { font-weight: 700; font-variant: small-caps; }
+  .keywords {
+    max-width: 7.0in;
+    margin: 0 auto 12pt;
+    font-size: 9.2pt;
+    text-align: justify;
+  }
+  .manuscript-note {
+    border-top: .6pt solid #222;
+    border-bottom: .6pt solid #222;
+    padding: 4pt 0;
+    margin: 0 auto 12pt;
+    max-width: 7.0in;
+    font-size: 8.6pt;
+    line-height: 1.15;
+    text-align: justify;
+  }
+  main {
+    column-count: 2;
+    column-gap: 0.27in;
+    column-fill: auto;
+    text-align: justify;
+    hyphens: auto;
+  }
+  h2 {
+    font-size: 11.2pt;
+    line-height: 1.08;
+    margin: 9pt 0 4pt;
+    font-weight: 700;
+    font-variant: small-caps;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 10pt;
+    line-height: 1.08;
+    margin: 6pt 0 2pt;
+    font-weight: 700;
+    font-style: italic;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 5pt; orphans: 3; widows: 3; }
+  ul, ol { margin: 2pt 0 6pt 15pt; padding-left: 7pt; }
+  li { margin: 0 0 2pt; }
+  .rq { margin-left: 0; padding-left: 0; list-style: none; }
+  .rq li { padding-left: 24pt; text-indent: -24pt; margin-bottom: 3pt; }
+  .contrib { margin-left: 0; padding-left: 0; list-style: none; }
+  .contrib li { padding-left: 12pt; text-indent: -12pt; margin-bottom: 3pt; }
+  .contrib li::before { content: "— "; }
+  .equation {
+    display: grid;
+    grid-template-columns: 1fr 22pt;
+    align-items: center;
+    text-align: center;
+    margin: 7pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .equation .math { font-style: italic; }
+  .equation .num { text-align: right; font-style: normal; }
+  figure, .table-wrap, .algorithm, .evidence-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  figure { margin: 7pt 0 8pt; }
+  figcaption {
+    font-size: 8.5pt;
+    line-height: 1.12;
+    text-align: left;
+    margin-top: 3pt;
+  }
+  figcaption::before { counter-increment: figure; content: "Fig. " counter(figure) ". "; font-weight: 700; }
+  svg { width: 100%; height: auto; display: block; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.45pt;
+    line-height: 1.1;
+    text-align: left;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 8.5pt;
+    line-height: 1.1;
+    margin: 0 0 3pt;
+  }
+  caption::before { counter-increment: table; content: "Table " counter(table) ". "; font-weight: 700; }
+  th {
+    font-weight: 700;
+    border-top: 1pt solid #111;
+    border-bottom: .6pt solid #111;
+    padding: 3pt 3pt 2.5pt;
+    vertical-align: bottom;
+  }
+  td {
+    padding: 2.7pt 3pt;
+    vertical-align: top;
+    border-bottom: .25pt solid #aaa;
+  }
+  tbody tr:last-child td { border-bottom: 1pt solid #111; }
+  .table-wrap { margin: 7pt 0 8pt; }
+  .full-width {
+    column-span: all;
+    width: 100%;
+    margin: 8pt 0 9pt;
+  }
+  .wide-table table { font-size: 8.35pt; }
+  .algorithm {
+    margin: 7pt 0 8pt;
+    padding: 4pt 5pt 5pt;
+    border-top: 1pt solid #111;
+    border-bottom: 1pt solid #111;
+    font-size: 8.45pt;
+    line-height: 1.12;
+    text-align: left;
+  }
+  .algorithm-title { font-weight: 700; margin-bottom: 3pt; }
+  .algorithm-title::before { counter-increment: algorithm; content: "Algorithm " counter(algorithm) ". "; }
+  .algorithm ol { margin: 0 0 0 16pt; padding-left: 6pt; }
+  .algorithm li { margin: 0; padding-left: 2pt; }
+  .evidence-box {
+    border: .6pt solid #444;
+    padding: 5pt 6pt;
+    margin: 7pt 0;
+    font-size: 8.7pt;
+    line-height: 1.14;
+  }
+  .small { font-size: 8.4pt; line-height: 1.12; }
+  .nowrap { white-space: nowrap; }
+  .mono { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+  .hash { overflow-wrap: anywhere; word-break: break-all; }
+  .section-break { break-before: page; page-break-before: always; }
+  .appendix-title {
+    column-span: all;
+    font-size: 12pt;
+    font-weight: 700;
+    font-variant: small-caps;
+    text-align: left;
+    margin: 0 0 6pt;
+    padding-top: 1pt;
+  }
+  .references { font-size: 8.35pt; line-height: 1.12; text-align: left; }
+  .references p { margin: 0 0 3.5pt 16pt; text-indent: -16pt; }
+  .author-note { font-size: 8.5pt; line-height: 1.13; }
+  .status { font-style: italic; }
+  .center { text-align: center; }
+  @media screen {
+    body { width: 8.5in; margin: 0 auto; padding: .68in .66in .72in; }
+  }
+  @media print {
+    body { width: auto; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="title-block">
+  <h1>Evidence-Constrained Business Opportunity Prioritization:<br>Architecture and Synthetic Evaluation of a Human-Review-Gated System</h1>
+  <div class="subtitle">A Technical Study of the Radar Empresarial Next Prototype</div>
+  <div class="author">Eduardo Paris Gonzalez</div>
+  <div class="affiliation">Independent Research Project</div>
+  <div class="version">Manuscript based on prototype version 1.6.0 · 9 August 2026</div>
+</header>
+
+<section class="abstract">
+  <span class="label">Abstract—</span>
+  Entity-resolution errors, incomplete provenance, and premature automation can compromise business-opportunity prioritization before ranking quality is considered. This paper examines Radar Empresarial Next, a prototype that separates entity resolution, policy eligibility, opportunity scoring, and human authorization into distinct stages. The documented design combines blocking-based candidate generation, textual and geographic similarity, deterministic ranking, evidence provenance, abstention, and recorded human review. Evaluation is reported on two frozen synthetic benchmarks. On an entity-resolution dataset comprising 66 records and 2,145 possible record pairs, the evaluated configuration obtained precision of 1.000, recall of 0.667, and F1 of 0.800 while avoiding 98.6% of exhaustive pair comparisons. On a separate ranking dataset containing 1,080 observations from 180 synthetic companies, the deterministic baseline obtained NDCG@10 of 0.412, compared with 0.378 for the highest-scoring supervised configuration evaluated under a chronological and company-disjoint validation design. These descriptive results are consistent with retaining the interpretable baseline in the present prototype. They do not establish production effectiveness: the data are synthetic, no external test set is reported, and the code, test logs, seeds, and immutable commit were unavailable for independent reproduction. The principal contribution is therefore architectural rather than algorithmically novel—a traceability-oriented design in which a ranking score cannot override identity, provenance, privacy, contactability, or human-review constraints.
+</section>
+
+<section class="keywords">
+  <span class="label">Index Terms—</span> entity resolution, record linkage, evidence provenance, ranking, human–AI interaction, responsible artificial intelligence, decision support.
+</section>
+
+<div class="manuscript-note">
+  <b>Scope of the manuscript.</b> This is an independent technical study of a prototype, not a peer-reviewed publication, external audit, production certification, or document endorsed by The University of Texas at Austin. “Observed” denotes a dated interface-level observation; “reported” denotes evidence supplied in author documentation; and “independently reproduced” is reserved for results rerun from reviewable code and data. The third category is not established here.
+</div>
+
+<main>
+
+<h2>1. Introduction</h2>
+
+<p>Systems that prioritize organizations from heterogeneous public information face a sequencing problem that is easy to underestimate. Before an opportunity can be ranked, the system must establish which records refer to the same organization, whether the evidence is attributable to an admissible source, whether the entity falls within the intended geography and policy scope, and whether any downstream action is permitted. A ranking model can order candidates, but it cannot correct a false entity merge or manufacture missing provenance. When these functions are collapsed into one score, uncertainty introduced early in the pipeline can be hidden by apparent numerical precision later in the workflow.</p>
+
+<p>This paper studies Radar Empresarial Next, a prototype business-research system designed around the proposition that identity, eligibility, ranking, and authorization should remain separate decision stages. The prototype is described as ingesting governed public or synthetic business records, resolving records into canonical entities, evaluating independent gates, ranking eligible entities, generating evidence-linked briefings, and requiring a recorded human disposition. Learned ranking candidates are reported to operate only in a synthetic “shadow” evaluation; the operational ranking remains a deterministic rules baseline.</p>
+
+<p>The work is not presented as a new record-linkage or learning-to-rank algorithm. Its research value lies in the integration and explicit ordering of well-established computational ideas: candidate blocking, similarity comparison, constrained ranking, provenance preservation, abstention, and human review. The study asks whether that integration is internally coherent and what the available synthetic evidence can legitimately support.</p>
+
+<h3>1.1 Research Questions</h3>
+
+<ul class="rq">
+  <li><b>RQ1.</b> What precision–recall trade-off does the documented conservative entity-resolution procedure exhibit on the frozen synthetic benchmark?</li>
+  <li><b>RQ2.</b> To what extent does blocking reduce the number of candidate comparisons relative to exhaustive pair enumeration?</li>
+  <li><b>RQ3.</b> How do the deterministic baseline, regularized logistic regression, and gradient boosting compare under the reported chronological and company-disjoint validation design?</li>
+  <li><b>RQ4.</b> Which traceability and human-review constraints are represented in the prototype, and which properties remain unverified?</li>
+</ul>
+
+<h3>1.2 Contributions</h3>
+
+<ul class="contrib">
+  <li>A formal separation of entity identity, policy eligibility, priority scoring, briefing, and human authorization, including the invariant that a score cannot compensate for a failed mandatory gate.</li>
+  <li>A systems account of how blocking, string and geographic comparison, deterministic top-<i>k</i> selection, evidence typing, and an audit-oriented state model can be combined in a single decision-support workflow.</li>
+  <li>A bounded interpretation of reported synthetic results that distinguishes mathematical coherence from independent reproducibility and identifies the evidence required for a publishable external evaluation.</li>
+</ul>
+
+<h2>2. Related Work and Design Rationale</h2>
+
+<h3>2.1 Entity Resolution and Candidate Generation</h3>
+
+<p>Record linkage seeks to determine whether records from one or more sources refer to the same underlying entity. The classical Fellegi–Sunter formulation treats linkage as a statistical decision problem based on comparison evidence [1]. Subsequent work has generalized the task to heterogeneous databases and practical entity-resolution pipelines that include preprocessing, indexing, field comparison, classification, and evaluation [2]. Radar does not claim to implement the Fellegi–Sunter probabilistic model. Its documented approach instead follows a conservative rule-based pattern in which normalized keys restrict the comparison set and ambiguous pairs are rejected or deferred.</p>
+
+<p>Blocking is essential when exhaustive comparison is computationally unnecessary or infeasible. For <i>n</i> records, complete pair enumeration requires <i>n</i>(<i>n</i>−1)/2 comparisons. Blocking replaces the complete pair set with the union of candidate pairs formed within blocks. This improves efficiency only if block keys preserve likely matches; overly narrow blocks increase false negatives, whereas overly broad blocks approach quadratic cost [2]. Edit-distance functions such as Levenshtein distance provide a standard mechanism for comparing noisy strings [3], while geographic distance can provide a complementary signal when reliable coordinates are available.</p>
+
+<h3>2.2 Ranking and Evaluation</h3>
+
+<p>Opportunity prioritization is an ordered-retrieval problem rather than a binary classification problem. Normalized discounted cumulative gain (NDCG) evaluates whether highly relevant items appear near the top of a ranked list while accommodating graded relevance [4]. NDCG is appropriate only when the query or list unit, gain values, discount convention, and treatment of ties are specified. The present evidence supplies aggregate NDCG@10 values but not those lower-level definitions; the reported comparison is therefore descriptive rather than independently reconstructable.</p>
+
+<p>The supervised candidates described for Radar are regularized logistic regression and gradient boosting. Gradient boosting builds an additive predictor by stagewise optimization of a loss function [5]. Their inclusion provides a useful comparison against an interpretable rules baseline, but the absence of a documented feature matrix, preprocessing pipeline, hyperparameters, and model-selection record prevents attribution of the reported score difference to model class alone.</p>
+
+<h3>2.3 Human Review, Provenance, and ML-System Discipline</h3>
+
+<p>Machine-learning systems accumulate risk not only through model error but also through data dependencies, feedback loops, configuration debt, and opaque system boundaries [6]. Empirical software-engineering work likewise emphasizes that ML components interact with data collection, testing, deployment, monitoring, and organizational processes [7]. The Radar design responds by keeping learned models outside the action path, representing intermediate decisions explicitly, and recording downstream review outcomes.</p>
+
+<p>Human review is not automatically protective. Effective human–AI interaction requires calibrated communication of system capability, visible uncertainty, support for correction, and mechanisms for resolving failure [8]. In the prototype design, the reviewer can inspect evidence, accept, reject, hold, enrich, or override a recommendation. Whether reviewers understand the evidence, detect errors, or exhibit automation bias has not been experimentally studied.</p>
+
+<p>Provenance standards model the entities, activities, and agents involved in producing information [9]. Dataset and model documentation proposals similarly call for explicit statements about composition, intended use, evaluation conditions, and limitations [10], [11]. These ideas motivate Radar’s separation of source records, evidence items, gate results, score explanations, review decisions, and outcomes. The NIST AI Risk Management Framework further organizes risk work around Govern, Map, Measure, and Manage [12]. This paper uses that framework as a design lens, not as a claim of certification or conformance.</p>
+
+<h2>3. Problem Definition</h2>
+
+<h3>3.1 Objects and Decisions</h3>
+
+<p>Let <i>R</i> = {<i>r</i><sub>1</sub>, …, <i>r</i><sub>n</sub>} be normalized source records and let <i>E</i> be the canonical entities produced by resolution. Let <i>X</i>(<i>e</i>) denote the set of provenance-bearing evidence items associated with entity <i>e</i>. Candidate generation returns <i>C</i> ⊆ {{<i>r</i><sub>i</sub>, <i>r</i><sub>j</sub>} : <i>i</i> &lt; <i>j</i>} rather than evaluating every possible pair.</p>
+
+<div class="equation"><div class="math">|P| = n(n − 1) / 2, &nbsp;&nbsp; C ⊆ P</div><div class="num">(1)</div></div>
+
+<p>For each resolved entity, the design describes five mandatory gate functions: identity, geography, provenance, privacy, and contactability. A gate returns pass, fail, or unknown. Unknown is treated conservatively because missing evidence is not evidence of satisfaction.</p>
+
+<div class="equation"><div class="math">eligible(e) = ∧<sub>j∈G</sub> [g<sub>j</sub>(e) = pass]</div><div class="num">(2)</div></div>
+
+<p>Only an eligible entity receives an operational priority. If <i>s</i>(<i>e</i>) is the deterministic score and <i>τ</i>(<i>e</i>) is a stable tie key, the queue is ordered lexicographically by (−<i>s</i>(<i>e</i>), <i>τ</i>(<i>e</i>)). A failed or unknown gate yields no rank rather than a penalty that could be offset by a larger score.</p>
+
+<div class="equation"><div class="math">priority(e) = s(e) if eligible(e); otherwise undefined</div><div class="num">(3)</div></div>
+
+<p>The output is a review queue, not an authorization. A human decision <i>h</i>(<i>e</i>) ∈ {accept, reject, hold, enrich, override} is recorded with time, rationale, prior state, and evidence context. Contact, meeting, proposal, mismatch, restriction, and deletion are modeled as subsequent outcomes or control actions rather than labels used to justify an earlier score.</p>
+
+<h3>3.2 Intended Use and Excluded Uses</h3>
+
+<p>The intended user is an analyst reviewing public-business evidence. The prototype is not designed to make decisions about credit, employment, insurance, eligibility, pricing, or access to essential services. It does not authorize autonomous outreach. These exclusions matter because a system suitable for low-stakes research triage would require substantially different evidence, governance, and legal analysis before use in a high-impact domain.</p>
+
+<h3>3.3 Design Invariants</h3>
+
+<p>Five invariants define the architecture: (i) unresolved identity blocks progression; (ii) every factual claim must remain attributable to evidence; (iii) mandatory gates are independent of the score; (iv) learned predictions cannot alter the operational order while in shadow mode; and (v) consequential state transitions require a recorded reviewer action. The evidence presently shows these invariants at the level of design documentation and prior interface inspection; it does not establish server-side enforcement under adversarial or fault conditions.</p>
+
+<div class="full-width">
+<figure>
+  <svg viewBox="0 0 980 205" role="img" aria-label="System architecture">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L8,4 L0,8 z" fill="#111"/>
+      </marker>
+    </defs>
+    <g fill="#fff" stroke="#111" stroke-width="1.4">
+      <rect x="12" y="42" width="142" height="72" rx="2"/>
+      <rect x="175" y="42" width="142" height="72" rx="2"/>
+      <rect x="338" y="42" width="142" height="72" rx="2"/>
+      <rect x="501" y="42" width="142" height="72" rx="2"/>
+      <rect x="664" y="42" width="142" height="72" rx="2"/>
+      <rect x="827" y="42" width="142" height="72" rx="2"/>
+      <rect x="501" y="143" width="305" height="46" rx="2"/>
+    </g>
+    <g stroke="#111" stroke-width="1.4" marker-end="url(#arrow)">
+      <line x1="154" y1="78" x2="171" y2="78"/>
+      <line x1="317" y1="78" x2="334" y2="78"/>
+      <line x1="480" y1="78" x2="497" y2="78"/>
+      <line x1="643" y1="78" x2="660" y2="78"/>
+      <line x1="806" y1="78" x2="823" y2="78"/>
+      <line x1="897" y1="114" x2="805" y2="146"/>
+      <line x1="653" y1="143" x2="653" y2="118"/>
+    </g>
+    <g font-family="Times New Roman, serif" fill="#111" text-anchor="middle">
+      <text x="83" y="66" font-size="15" font-weight="bold">Governed sources</text>
+      <text x="83" y="86" font-size="12">public / synthetic</text>
+      <text x="83" y="102" font-size="12">source context retained</text>
+      <text x="246" y="66" font-size="15" font-weight="bold">Validation</text>
+      <text x="246" y="86" font-size="12">schema, normalization</text>
+      <text x="246" y="102" font-size="12">stable keys</text>
+      <text x="409" y="66" font-size="15" font-weight="bold">Entity resolution</text>
+      <text x="409" y="86" font-size="12">blocking, similarity</text>
+      <text x="409" y="102" font-size="12">resolve or abstain</text>
+      <text x="572" y="66" font-size="15" font-weight="bold">Eligibility gates</text>
+      <text x="572" y="86" font-size="12">identity, geography</text>
+      <text x="572" y="102" font-size="12">provenance, privacy, contact</text>
+      <text x="735" y="66" font-size="15" font-weight="bold">Ranking</text>
+      <text x="735" y="86" font-size="12">deterministic score</text>
+      <text x="735" y="102" font-size="12">stable top-k</text>
+      <text x="898" y="66" font-size="15" font-weight="bold">Briefing &amp; review</text>
+      <text x="898" y="86" font-size="12">evidence-linked claims</text>
+      <text x="898" y="102" font-size="12">recorded human decision</text>
+      <text x="653" y="162" font-size="14" font-weight="bold">Outcome and audit record</text>
+      <text x="653" y="179" font-size="12">disposition, rationale, restriction, correction, downstream outcome</text>
+    </g>
+  </svg>
+  <figcaption>Conceptual architecture. Identity resolution, policy eligibility, ranking, and human authorization are separate stages. The feedback arrow records review outcomes; it does not imply automatic online retraining.</figcaption>
+</figure>
+</div>
+
+<h2>4. System Architecture</h2>
+
+<h3>4.1 Layered Data Flow</h3>
+
+<p>Figure 1 presents the system as a sequence of bounded transformations. Source adapters are described for public registries, open municipal data, geographic information, and organization websites. Each acquired record retains a source identity and retrieval context. The validation layer normalizes names, addresses, identifiers, dates, and coordinates into typed records and is intended to reject or quarantine malformed values rather than silently coerce them.</p>
+
+<p>The entity-resolution layer generates candidate pairs, evaluates textual and spatial evidence, and returns resolve, reject, or abstain. Canonical entities carry evidence references rather than detached copies of claims. The eligibility layer then evaluates gates independently. A ranking service orders only the passing entities, after which a briefing service separates statements into FACT, INFERENCE, and HYPOTHESIS. A review layer records the analyst’s decision and any later outcome.</p>
+
+<h3>4.2 Logical Data Model</h3>
+
+<p>The documented logical model contains seven principal objects: source record, company entity, evidence item, gate result, score breakdown, review decision, and outcome. This decomposition is significant because it preserves distinct error surfaces. A false merge can be investigated in the resolution record; an unsupported statement in the evidence item; an eligibility error in the gate result; and a poor ordering in the score breakdown. Review outcomes are stored separately so that subsequent evaluation need not reinterpret the original score as ground truth.</p>
+
+<div class="table-wrap">
+<table>
+  <caption>Core objects and architectural invariants.</caption>
+  <thead><tr><th>Object</th><th>Representative content</th><th>Invariant</th></tr></thead>
+  <tbody>
+    <tr><td>Source record</td><td>Source, retrieval context, normalized fields</td><td>Every record remains attributable.</td></tr>
+    <tr><td>Company entity</td><td>Canonical identity, locations, stable key</td><td>Unresolved records do not appear canonical.</td></tr>
+    <tr><td>Evidence item</td><td>Claim class, citation, time, validation state</td><td>Fact, inference, and hypothesis remain distinct.</td></tr>
+    <tr><td>Gate result</td><td>Pass/fail/unknown, reason, supporting evidence</td><td>Unknown mandatory gates block ranking.</td></tr>
+    <tr><td>Score breakdown</td><td>Features, penalties, total, tie key, model mode</td><td>Score is inspectable and subordinate to gates.</td></tr>
+    <tr><td>Review / outcome</td><td>Actor, action, rationale, prior state, result</td><td>Material transitions are attributable.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>4.3 State and Storage Model</h3>
+
+<p>The intended state sequence is INGESTED → VALIDATED → CANDIDATE → {RESOLVED | REJECTED | ABSTAINED}. Only RESOLVED entities proceed to GATE-EVALUATED → {ELIGIBLE | INELIGIBLE}; only ELIGIBLE entities proceed to RANKED → BRIEFED → HUMAN-REVIEWED → OUTCOME. Restriction, deletion, and enrichment are documented side operations with reasons. Project records describe a local relational implementation using SQLite, versioned migrations, indexed tables, and idempotent upserts. Because the evidence package evaluated here does not include the repository, those implementation choices remain design descriptions rather than code-level verification.</p>
+
+<h3>4.4 Technology Boundary</h3>
+
+<p>The reported application stack is TypeScript and Node.js for application services, Python and scikit-learn for synthetic model evaluation, and SQLite for local persistence. At the time of the final check, the loopback service at <span class="mono">127.0.0.1:3230</span> returned a Radar Empresarial Next login page. The publicly served JavaScript asset is a frontend interface artifact and does not attest to backend logic, database contents, test execution, or model implementation.</p>
+
+<h2>5. Computational Methods</h2>
+
+<h3>5.1 Normalization and Blocking</h3>
+
+<p>Normalization maps heterogeneous source fields into comparable representations. For organization names, this generally entails case normalization, punctuation handling, legal-suffix treatment, whitespace normalization, and preservation of aliases. Addresses require structured treatment of street components, locality, postal code, and country. Coordinates are retained only when their source and precision are known. The current evidence does not include the exact normalization rules, blocking keys, or thresholds, so this paper does not invent them.</p>
+
+<p>The candidate generator groups records under one or more admissible keys. If the blocks are <i>B</i><sub>1</sub>, …, <i>B</i><sub>q</sub>, the computational work is proportional to the total within-block pair count, subject to deduplication of pairs generated by multiple keys.</p>
+
+<div class="equation"><div class="math">T<sub>block</sub> = O(n + Σ<sub>i=1</sub><sup>q</sup> |B<sub>i</sub>|<sup>2</sup>), &nbsp; worst case O(n<sup>2</sup>)</div><div class="num">(4)</div></div>
+
+<p>For each candidate pair, the design describes edit-based textual similarity and Haversine geographic distance. Levenshtein distance between strings of lengths <i>a</i> and <i>b</i> has O(<i>ab</i>) time under the standard dynamic program, while Haversine distance is O(1) per pair. Missing coordinates must not be converted into false proximity. Multi-site organizations and shared addresses also make geography a supporting rather than dispositive signal.</p>
+
+<div class="algorithm">
+  <div class="algorithm-title">Conservative entity-resolution procedure.</div>
+  <ol>
+    <li>Normalize records while retaining source and raw-reference provenance.</li>
+    <li>Generate a deduplicated candidate set from one or more blocking keys.</li>
+    <li>For each candidate, compute available textual and geographic comparisons.</li>
+    <li>Evaluate documented identity rules and evidence thresholds.</li>
+    <li>Emit RESOLVE, REJECT, or ABSTAIN together with reasons and evidence.</li>
+    <li>Prevent unresolved or abstained pairs from becoming canonical automatically.</li>
+  </ol>
+</div>
+
+<h3>5.2 Evidence-Constrained Ranking</h3>
+
+<p>The operational baseline is reported as a deterministic combination of interpretable features and penalties. The actual weights, thresholds, and feature definitions were not available, so the score is represented abstractly rather than reconstructed. After eligibility, a bounded min-heap can retain the highest <i>k</i> candidates in O(<i>m</i> log <i>k</i>) time and O(<i>k</i>) space for <i>m</i> eligible entities. Deterministic ties are required for repeatable ordering.</p>
+
+<div class="algorithm">
+  <div class="algorithm-title">Gated top-<i>k</i> prioritization.</div>
+  <ol>
+    <li>For each resolved entity <i>e</i>, evaluate all mandatory gates.</li>
+    <li>If any gate fails or is unknown, store the reason and do not rank <i>e</i>.</li>
+    <li>Otherwise compute <i>s</i>(<i>e</i>) and an inspectable score explanation.</li>
+    <li>Insert (<i>e</i>, <i>s</i>(<i>e</i>), <i>τ</i>(<i>e</i>)) into a bounded priority structure.</li>
+    <li>Return the ordered review queue; do not trigger an external action.</li>
+  </ol>
+</div>
+
+<h3>5.3 Learned Candidates and Promotion Rule</h3>
+
+<p>Regularized logistic regression and gradient boosting are reported as supervised candidates trained and evaluated on synthetic observations. They remain shadow-only: their scores do not change the operational queue. This is a defensible model-lifecycle decision when the learned alternative lacks an external test, a reproducible training record, calibration evidence, subgroup analysis, operational monitoring, and a rollback procedure. Promotion would require a predeclared evaluation protocol, a locked test set, named approval, measurable advantage over the baseline, and no degradation of the independent gates.</p>
+
+<h3>5.4 Briefing and Human Review</h3>
+
+<p>The interface previously inspected by the author represented evidence as factual, inferential, or hypothetical and displayed citation checks, gate states, override actions, restriction/deletion controls, and a system ledger. These are relevant design elements, but interface presence is not evidence that unsupported claims are blocked server-side or that every state transition is fail-closed. A robust evaluation would include authorization tests, fault injection, forged-provenance cases, stale-citation cases, and a user study of review accuracy.</p>
+
+<h2>6. Experimental Design</h2>
+
+<h3>6.1 Evidence Levels</h3>
+
+<p>The analysis deliberately separates three evidentiary levels. First, “observed” refers to a dated interface or HTTP observation. Second, “author-reported” refers to project records, screenshots, or recorded evaluation outputs maintained by the author. Third, “independently reproduced” requires reviewable code, data, environment, and commands executed by an independent party. Most numerical results in this paper are author-reported; their internal arithmetic was checked, but their underlying runs were not independently replicated.</p>
+
+<div class="table-wrap">
+<table>
+  <caption>Evaluation units and inferential boundaries.</caption>
+  <thead><tr><th>Task</th><th>Reported sample</th><th>Protocol</th><th>Boundary</th></tr></thead>
+  <tbody>
+    <tr><td>Entity resolution</td><td>66 synthetic records; 2,145 possible pairs</td><td>Blocking, textual/spatial comparison; precision, recall, F1</td><td>No generator, labels, confusion matrix, or thresholds available</td></tr>
+    <tr><td>Ranking</td><td>1,080 synthetic rows; 180 companies</td><td>Chronological and company-disjoint validation; NDCG@10</td><td>No exact partition, target, gains, features, seeds, or hyperparameters</td></tr>
+    <tr><td>System controls</td><td>Local prototype interface</td><td>Dated inspection of gates, evidence labels, review actions, and ledger</td><td>Not source review, enforcement test, security audit, or user study</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>6.2 Entity-Resolution Benchmark</h3>
+
+<p>The first benchmark contains 66 synthetic records. The complete undirected pair space is 66 × 65 / 2 = 2,145, which is mathematically consistent with the reported denominator. Precision, recall, and F1 are defined in the usual way:</p>
+
+<div class="equation"><div class="math">P = TP/(TP+FP), &nbsp; R = TP/(TP+FN), &nbsp; F1 = 2PR/(P+R)</div><div class="num">(5)</div></div>
+
+<p>The available project records do not provide the number of true matches, predicted matches, candidate pairs, or TP/FP/FN/TN counts. Consequently, the reported metrics cannot be reverse-engineered into a unique confusion matrix. The 98.6% reduction, rounded to one decimal place, corresponds to approximately 30 retained comparisons; this is a derived approximation, not a reported raw count.</p>
+
+<h3>6.3 Ranking Benchmark and Leakage Controls</h3>
+
+<p>The second benchmark contains 1,080 synthetic observations associated with 180 companies—six observations per company on average. The reported design is both chronological and company-disjoint: validation observations occur later than training observations, and no company identifier crosses the partition. This combination is intended to prevent memorization of company-specific patterns and use of future information to score the past. The exact dates, partition sizes, relevance grades, and model-selection procedure were not available.</p>
+
+<figure>
+  <svg viewBox="0 0 470 155" role="img" aria-label="Validation split">
+    <defs><marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>
+    <g fill="#fff" stroke="#111" stroke-width="1.2">
+      <rect x="12" y="34" width="128" height="66"/>
+      <rect x="171" y="34" width="128" height="66"/>
+      <rect x="330" y="34" width="128" height="66" stroke-dasharray="5 3"/>
+    </g>
+    <g stroke="#111" stroke-width="1.2" marker-end="url(#arrow2)"><line x1="140" y1="67" x2="166" y2="67"/><line x1="299" y1="67" x2="325" y2="67"/></g>
+    <g font-family="Times New Roman, serif" text-anchor="middle" fill="#111">
+      <text x="76" y="57" font-size="14" font-weight="bold">TRAIN</text>
+      <text x="76" y="76" font-size="11">earlier observations</text><text x="76" y="91" font-size="11">companies A…M</text>
+      <text x="235" y="57" font-size="14" font-weight="bold">VALIDATION</text>
+      <text x="235" y="76" font-size="11">later observations</text><text x="235" y="91" font-size="11">companies N…Z</text>
+      <text x="394" y="57" font-size="14" font-weight="bold">EXTERNAL TEST</text>
+      <text x="394" y="76" font-size="11">not available</text><text x="394" y="91" font-size="11">not claimed</text>
+      <text x="235" y="124" font-size="11">Time moves left to right; company identities do not cross partitions.</text>
+    </g>
+  </svg>
+  <figcaption>Reported validation logic. The diagram expresses the intended leakage constraint, not the undocumented numerical partition sizes.</figcaption>
+</figure>
+
+<p>For a ranked list with graded relevance <i>rel</i><sub>i</sub>, one common definition is DCG@<i>k</i> = Σ<sub>i=1</sub><sup>k</sup>(2<sup><i>rel</i><sub>i</sub></sup>−1)/log<sub>2</sub>(<i>i</i>+1), and NDCG@<i>k</i> = DCG@<i>k</i>/IDCG@<i>k</i> [4]. The paper cannot confirm that this exact gain convention was used; it is provided to make the construct explicit and to identify what a reproduction package must specify.</p>
+
+<h3>6.4 Runtime-Control Observation</h3>
+
+<p>A prior dated interface inspection reported four configured sources active, twelve displayed operational establishments, and twelve of twelve generated briefings passing an internal citation check. These are operating-state observations, not performance metrics. “Citation check passed” does not establish that an external source is current, correctly interpreted, or sufficient for the claim. Queue and alert volumes are omitted from the main analysis because they provide no denominator or quality interpretation.</p>
+
+<h2>7. Results</h2>
+
+<div class="table-wrap">
+<table>
+  <caption>Author-reported synthetic results and strict interpretation.</caption>
+  <thead><tr><th>Task</th><th>Metric</th><th>Result</th><th>Interpretation within available evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Entity resolution</td><td>Precision</td><td><b>1.000</b></td><td>No false positive was reported in this synthetic benchmark; raw counts are unavailable.</td></tr>
+    <tr><td>Entity resolution</td><td>Recall</td><td><b>0.667</b></td><td>Approximately one third of true matches were missed under the reported configuration.</td></tr>
+    <tr><td>Entity resolution</td><td>F1</td><td><b>0.800</b></td><td>Algebraically consistent with the reported precision and recall.</td></tr>
+    <tr><td>Blocking</td><td>Comparisons avoided</td><td><b>98.6%</b></td><td>Relative to 2,145 exhaustive pairs; exact retained-pair count is absent.</td></tr>
+    <tr><td>Ranking</td><td>Rules NDCG@10</td><td><b>0.412</b></td><td>Author-reported validation score for the deterministic baseline.</td></tr>
+    <tr><td>Ranking</td><td>Highest supervised NDCG@10</td><td><b>0.378</b></td><td>Configuration identity and uncertainty are not reported.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>7.1 RQ1: Precision–Recall Trade-off</h3>
+
+<p>The reported entity-resolution configuration favors precision over recall. Precision of 1.000 is consistent with a conservative strategy that avoids false merges, while recall of 0.667 indicates a substantial cost in missed links. In this application, that trade-off may be reasonable because a false merge can contaminate all evidence and scores attributed to the canonical entity. Nevertheless, the conclusion is bounded by a small synthetic dataset and the absence of raw pair labels. The result should be described as “zero reported false positives in the benchmark,” not as proof that false merges cannot occur.</p>
+
+<h3>7.2 RQ2: Pair Reduction</h3>
+
+<p>Blocking reportedly avoided 98.6% of exhaustive comparisons. This is a material computational reduction and is consistent with the use of informative candidate keys. Efficiency cannot be evaluated independently, however, because the exact candidate-pair count, block distribution, duplicate-pair handling, and runtime are absent from the available project records. More importantly, comparison reduction is not an accuracy result: a blocking rule can obtain an impressive reduction by discarding difficult true matches. The reported recall is therefore part of the cost of the reported efficiency.</p>
+
+<h3>7.3 RQ3: Deterministic and Supervised Ranking</h3>
+
+<p>The rules baseline obtained NDCG@10 of 0.412 and the highest-scoring supervised configuration obtained 0.378, an absolute difference of 0.034. The recorded evaluation outputs do not contain repeated runs, a confidence interval, a significance test, or an external test set. It is therefore inappropriate to conclude that deterministic rules are generally superior to learned ranking. The defensible conclusion is narrower: among the configurations and validation data reported for this prototype, the learned alternative did not establish an advantage sufficient to justify activation.</p>
+
+<h3>7.4 RQ4: Traceability and Review Constraints</h3>
+
+<p>The documented interface represents independent gates, evidence classes, score explanations, human actions, and an audit ledger. Those elements support traceable review in principle. What remains unverified is their enforcement: the evidence does not show that backend endpoints reject unauthorized transitions, that incomplete provenance always fails closed, that audit records are immutable, or that reviewers make more accurate decisions with the interface. RQ4 is thus answered at the representation level, not at the behavioral or security-assurance level.</p>
+
+<h2>8. Discussion</h2>
+
+<h3>8.1 Why Separation of Stages Matters</h3>
+
+<p>The most consequential design decision is not the choice between rules and gradient boosting; it is the refusal to let either ranking mechanism determine identity or policy eligibility. This prevents a high opportunity score from obscuring weak provenance or an unresolved match. It also supports targeted evaluation: entity resolution can be assessed with pair-level metrics, ranking with list metrics, briefing with citation and factuality measures, and human review with decision-quality and workload measures.</p>
+
+<p>This separation reduces coupling, but it does not eliminate it. Blocking errors change the entity set; entity errors change evidence aggregation; gate errors change the candidate population; and candidate-population shifts change ranking metrics. A mature evaluation should therefore report both component metrics and end-to-end error propagation. The current study reports the former only in limited synthetic form.</p>
+
+<h3>8.2 Interpreting the Rules Baseline</h3>
+
+<p>Several nonexclusive explanations could account for the higher reported validation NDCG of the rules baseline. The synthetic sample may be too small for the learned models; the rules may encode the same logic used to generate relevance labels; model features or hyperparameters may be underdeveloped; or the validation set may have influenced configuration choices. Without the generator, feature definitions, and selection history, these explanations cannot be distinguished. Keeping the learned models in shadow mode is therefore a governance response to uncertainty, not evidence that learning is unnecessary.</p>
+
+<h3>8.3 What Would Constitute Model-Promotion Evidence</h3>
+
+<p>A defensible promotion decision would preregister the target, metric, minimum effect, and guardrails; freeze a lawful external evaluation corpus; preserve company and time separation; compare against simple, random, and deterministic baselines; report variability across seeds; measure calibration where scores are interpreted probabilistically; evaluate relevant subgroups and proxies; and conduct reviewer-centered testing. Operational safeguards would include model/version lineage, drift thresholds, monitored override patterns, rollback, and a named accountable approver.</p>
+
+<h2>9. Responsible AI and Governance</h2>
+
+<h3>9.1 Risk Allocation</h3>
+
+<p>Radar is a sociotechnical decision-support system: risk arises from data selection, identity resolution, ranking, interface presentation, reviewer behavior, and downstream use. Human review does not transfer all responsibility to the user. The system must expose the information needed to challenge a result, make uncertainty visible, prevent impermissible transitions, and preserve corrections for future inspection.</p>
+
+<div class="table-wrap">
+<table>
+  <caption>Principal risks, represented controls, and missing assurance.</caption>
+  <thead><tr><th>Risk</th><th>Represented control</th><th>Evidence still required</th></tr></thead>
+  <tbody>
+    <tr><td>False entity merge</td><td>Conservative matching, geography, abstention, review</td><td>External labels, confusion matrix, threshold sensitivity</td></tr>
+    <tr><td>Unsupported claim</td><td>FACT / INFERENCE / HYPOTHESIS distinction; citations</td><td>External factuality sampling, stale-source and contradiction tests</td></tr>
+    <tr><td>Automation bias</td><td>Visible rationale, override, learned models in shadow mode</td><td>User study, reviewer agreement, override-quality analysis</td></tr>
+    <tr><td>Privacy or source misuse</td><td>Privacy gate; restrict/delete actions; public/synthetic boundary</td><td>Privacy impact, source-license review, retention and access tests</td></tr>
+    <tr><td>Security failure</td><td>Credentials excluded from submitted evidence</td><td>Threat model, authorization, dependency, fault, and recovery testing</td></tr>
+    <tr><td>Unequal impact</td><td>Decision-support scope; no protected feature claimed</td><td>Proxy inventory, subgroup outcomes, escalation criteria</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>9.2 NIST AI RMF Mapping</h3>
+
+<p>The architecture can be read through the NIST AI RMF without claiming conformance [12]. <i>Govern</i> corresponds to named roles, intended-use boundaries, and model-promotion authority. <i>Map</i> corresponds to stakeholders, data sources, consequences of false merges, and prohibited uses. <i>Measure</i> corresponds to task-specific metrics, reviewer studies, security tests, and subgroup analysis. <i>Manage</i> corresponds to abstention, restriction, rollback, corrective action, and monitored outcomes. The current prototype is strongest in documented mapping and control representation; evidence for systematic measurement and operational management remains incomplete.</p>
+
+<h3>9.3 Data and Confidentiality Statement</h3>
+
+<p>The submitted technical artifact is declared by the author to contain synthetic or open/public business information and no confidential Santander, employer, or client data. This statement is limited to the reviewed submission materials; it is not an independent audit of all historical development files. Before public release, each source requires documented terms-of-use and license review, personal data must be minimized, secrets must be scanned, and synthetic fixtures must be inspected for inadvertent reproduction of real records.</p>
+
+<h2>10. Threats to Validity</h2>
+
+<h3>10.1 Construct Validity</h3>
+
+<p>NDCG measures ranking quality only relative to a defined relevance construct. The relevance grades, list unit, gain function, and tie treatment are absent, so the meaning of 0.412 is underdetermined. Likewise, an internal citation check may test format or link presence rather than factual entailment. “Verified establishment” is an interface label, not an independently validated population statistic.</p>
+
+<h3>10.2 Internal Validity</h3>
+
+<p>The generator, seeds, thresholds, feature definitions, hyperparameters, partition sizes, and raw outputs were unavailable. It is unknown whether the validation set influenced rule design or model selection. The current analysis checks arithmetic consistency but cannot detect label errors, leakage inside features, implementation defects, or selective reporting.</p>
+
+<h3>10.3 Statistical Conclusion Validity</h3>
+
+<p>The entity benchmark is small, only aggregate point estimates are reported, and the ranking comparison has no repeated runs or uncertainty estimates. No statistical test supports the 0.034 NDCG difference. Precision of 1.000 on a small benchmark can have a wide interval depending on the number of predicted matches; the missing confusion matrix prevents interval estimation.</p>
+
+<h3>10.4 External Validity</h3>
+
+<p>Both quantitative benchmarks are synthetic. They may omit abbreviation patterns, multilingual names, corporate groups, shared addresses, stale registries, missing coordinates, adversarial websites, and source-specific legal constraints encountered in practice. Nothing in the reported evaluation establishes accuracy, latency, resilience, usefulness, fairness, or adoption in production.</p>
+
+<h3>10.5 Reproducibility and Reviewer Independence</h3>
+
+<p>The evidence package evaluated in this manuscript does not include the source repository, immutable commit, dependency locks, synthetic data, run logs, or environment specification. The numerical evidence therefore consists of project records and recorded evaluation outputs, while prior interface inspection remains an observation rather than an independent replication. These limitations require the language “author-reported” and “observed,” not “verified” or “reproducible.”</p>
+
+<h2>11. Reproducibility and Release Requirements</h2>
+
+<p>Project records identify the prototype as v1.6.0. The documented validation commands are <span class="mono">npm run typecheck</span>, <span class="mono">npm test</span>, and <span class="mono">npm run entity-resolution:public</span>. The associated summary reports 160 passing Node tests and 10 passing Python checks. The evidence package does not contain the package manifest, source tree, environment, or logs required for a fresh execution; accordingly, this manuscript does not claim that the commands were independently rerun. Because test totals are release-sensitive, a future reproducibility package should bind the reported count to an immutable commit, dated log, and dependency-locked environment.</p>
+
+<p>The loopback URL <span class="mono">http://127.0.0.1:3230/</span> is inaccessible to an external reviewer. The served frontend asset had SHA-256 <span class="mono hash">3e8c6826300602d26d6ce42aff74b16b1194c3bb0b21a1e2e3cd6d9ee5476e59</span> during the dated check. That value identifies one JavaScript response; it is not a Git commit, source-tree checksum, backend attestation, or reproducibility anchor.</p>
+
+<p>A reviewable release should publish a sanitized repository and immutable tag; license and contribution statement; lockfiles and runtime versions; database schema and migrations; the synthetic-data generator, seeds, dictionary, and hashes; exact partitions and relevance definition; configuration and hyperparameters; raw test and metric outputs; a data card and model card; and one scripted command that reconstructs every table in this paper. Security, privacy, fairness, load, failure-recovery, and human-review evaluations should be versioned alongside accuracy results.</p>
+
+<h2>12. Conclusion</h2>
+
+<p>This study examined a prototype that separates entity resolution, policy eligibility, ranking, briefing, and human authorization. For RQ1, the reported synthetic entity-resolution result reflects a precision-oriented configuration—precision 1.000, recall 0.667, and F1 0.800—whose apparent avoidance of false merges is accompanied by missed true links. For RQ2, blocking reportedly removed 98.6% of exhaustive pair comparisons, although the exact candidate set is unavailable. For RQ3, the deterministic baseline obtained a higher validation NDCG@10 than the highest-scoring supervised configuration reported, 0.412 versus 0.378; the absence of external testing and uncertainty estimates precludes a general superiority claim. For RQ4, the prototype represents provenance, independent gates, evidence classes, human actions, and an audit record, but enforcement and reviewer effectiveness remain untested.</p>
+
+<p>The defensible contribution is an architectural one: ranking is treated as one bounded component in a larger evidence and authorization process. The evidence supports continued shadow evaluation of learned models and identifies a concrete path to independent reproduction. It does not establish production readiness. A public, immutable, data-complete evaluation package is the necessary next step.</p>
+
+<h2>Author Contribution and AI-Assistance Statement</h2>
+
+<p class="author-note">The author reports responsibility for problem definition, intended-use boundaries, architecture, metric selection, product decisions, inspection of recorded evaluation outputs, and final manuscript approval. AI tools assisted with implementation drafts, test-case generation, editorial restructuring, and document preparation. All quantitative claims were retained only where they could be tied to the documented v1.6.0 project record or clearly labeled as derived, observed, or author-reported. The author retains responsibility for the manuscript’s accuracy and for the provenance of the underlying project evidence.</p>
+
+<h2>References</h2>
+
+<div class="references">
+  <p>[1] I. P. Fellegi and A. B. Sunter, “A theory for record linkage,” <i>Journal of the American Statistical Association</i>, vol. 64, no. 328, pp. 1183–1210, 1969, doi: 10.1080/01621459.1969.10501049.</p>
+  <p>[2] P. Christen, <i>Data Matching: Concepts and Techniques for Record Linkage, Entity Resolution, and Duplicate Detection</i>. Berlin, Germany: Springer, 2012, doi: 10.1007/978-3-642-31164-2.</p>
+  <p>[3] V. I. Levenshtein, “Binary codes capable of correcting deletions, insertions, and reversals,” <i>Soviet Physics Doklady</i>, vol. 10, no. 8, pp. 707–710, 1966.</p>
+  <p>[4] K. Järvelin and J. Kekäläinen, “Cumulated gain-based evaluation of IR techniques,” <i>ACM Transactions on Information Systems</i>, vol. 20, no. 4, pp. 422–446, 2002, doi: 10.1145/582415.582418.</p>
+  <p>[5] J. H. Friedman, “Greedy function approximation: A gradient boosting machine,” <i>The Annals of Statistics</i>, vol. 29, no. 5, pp. 1189–1232, 2001, doi: 10.1214/aos/1013203451.</p>
+  <p>[6] D. Sculley et al., “Hidden technical debt in machine learning systems,” in <i>Advances in Neural Information Processing Systems 28</i>, 2015, pp. 2503–2511.</p>
+  <p>[7] S. Amershi et al., “Software engineering for machine learning: A case study,” in <i>2019 IEEE/ACM 41st International Conference on Software Engineering: Software Engineering in Practice</i>, pp. 291–300, doi: 10.1109/ICSE-SEIP.2019.00042.</p>
+  <p>[8] S. Amershi et al., “Guidelines for human–AI interaction,” in <i>Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems</i>, paper 3, pp. 1–13, doi: 10.1145/3290605.3300233.</p>
+  <p>[9] T. Lebo, S. Sahoo, and D. McGuinness, eds., “PROV-O: The PROV ontology,” W3C Recommendation, Apr. 30, 2013. [Online]. Available: https://www.w3.org/TR/prov-o/.</p>
+  <p>[10] T. Gebru et al., “Datasheets for datasets,” <i>Communications of the ACM</i>, vol. 64, no. 12, pp. 86–92, 2021, doi: 10.1145/3458723.</p>
+  <p>[11] M. Mitchell et al., “Model cards for model reporting,” in <i>Proceedings of the Conference on Fairness, Accountability, and Transparency</i>, 2019, pp. 220–229, doi: 10.1145/3287560.3287596.</p>
+  <p>[12] E. Tabassi, <i>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</i>, NIST AI 100-1. Gaithersburg, MD: National Institute of Standards and Technology, 2023, doi: 10.6028/NIST.AI.100-1.</p>
+  <p>[13] The University of Texas at Austin, Computer &amp; Data Science Online, <i>MSAI Application Guide, Spring 2027</i>, accessed Aug. 9, 2026. [Online]. Available: https://cdso.utexas.edu/sites/default/files/2025-01/MSAI_Application_Guide.pdf.</p>
+  <p>[14] The University of Texas at Austin, Computer &amp; Data Science Online, “Frequently Asked Questions: MSAI academic background and prerequisites,” accessed Aug. 9, 2026. [Online]. Available: https://cdso.utexas.edu/faq.</p>
+  <p>[15] The University of Texas at Austin, <i>Graduate Catalog: Degree Requirements, Artificial Intelligence</i>, accessed Aug. 9, 2026. [Online]. Available: https://catalog.utexas.edu/graduate/areas-of-study/natural-sciences/artificial-intelligence/degree-requirements/.</p>
+  <p>[16] E. Paris Gonzalez, “Radar Empresarial Next v1.6.0: author documentation and dated local-runtime observations,” private technical evidence, Aug. 9, 2026. No public repository or independent replication available.</p>
+</div>
+
+<div class="appendix-title">Appendix A. Product Requirements and Evidence Traceability</div>
+
+<p>The matrices below move the product-specification material out of the scientific argument while preserving a reviewable account of intended behavior. Status terms are deliberately conservative: <i>represented</i> means visible in documentation or a prior interface inspection; <i>reported</i> means asserted in author evidence; and <i>unverified</i> means that source-level or independent evidence was not available.</p>
+
+<div class="full-width wide-table">
+<table>
+  <caption>Functional requirements for an evidence-constrained AI decision-support prototype.</caption>
+  <thead><tr><th style="width:8%">ID</th><th style="width:18%">Capability</th><th style="width:38%">Acceptance criterion</th><th style="width:18%">Present evidence</th><th style="width:18%">Required next evidence</th></tr></thead>
+  <tbody>
+    <tr><td>FR-01</td><td>Governed acquisition</td><td>Only configured sources enter the pipeline; source and retrieval context persist.</td><td>Represented; four source types previously displayed.</td><td>Adapter code, allowlist tests, source licenses.</td></tr>
+    <tr><td>FR-02</td><td>Schema and quality control</td><td>Inputs are typed; malformed or incomplete records are rejected or quarantined.</td><td>Reported design.</td><td>Schemas, rejection fixtures, quality report.</td></tr>
+    <tr><td>FR-03</td><td>Entity resolution</td><td>Blocking precedes comparison; decisions return resolve, reject, or abstain with reasons.</td><td>Reported benchmark and algorithm.</td><td>Keys, thresholds, labels, confusion matrix, code.</td></tr>
+    <tr><td>FR-04</td><td>Provenance</td><td>Every factual claim, gate, and score feature remains attributable to evidence.</td><td>Represented at interface level.</td><td>Lineage export, broken-link and stale-source tests.</td></tr>
+    <tr><td>FR-05</td><td>Eligibility separation</td><td>Identity, geography, provenance, privacy, and contactability must pass independently.</td><td>Represented at interface level.</td><td>Backend authorization and fail-closed tests.</td></tr>
+    <tr><td>FR-06</td><td>Ranking and explanation</td><td>Only eligible entities are ranked; ties are stable; score contributions are inspectable.</td><td>Reported deterministic baseline.</td><td>Feature specification, weights, golden fixtures.</td></tr>
+    <tr><td>FR-07</td><td>Grounded briefing</td><td>Facts, inferences, and hypotheses remain distinct; unsupported output abstains.</td><td>Represented; internal citation check reported.</td><td>Entailment rubric, external factuality sample, abstention tests.</td></tr>
+    <tr><td>FR-08</td><td>Human authorization</td><td>Accept, reject, hold, enrich, and override require actor, time, and rationale.</td><td>Represented in UI.</td><td>User study and transition enforcement tests.</td></tr>
+    <tr><td>FR-09</td><td>Outcome and correction</td><td>Outcomes, mismatches, restrictions, deletions, and corrections remain auditable.</td><td>Represented in UI/ledger.</td><td>Immutable history and deletion-semantics tests.</td></tr>
+    <tr><td>FR-10</td><td>Model lifecycle</td><td>Shadow models cannot affect operations; promotion is evaluated, approved, monitored, and reversible.</td><td>Shadow-only status reported.</td><td>Registry, approval record, test gate, monitoring and rollback drill.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="full-width wide-table">
+<table>
+  <caption>Non-functional requirements and assurance gaps.</caption>
+  <thead><tr><th style="width:8%">ID</th><th style="width:18%">Quality</th><th style="width:38%">Acceptance criterion</th><th style="width:18%">Present evidence</th><th style="width:18%">Required next evidence</th></tr></thead>
+  <tbody>
+    <tr><td>NFR-01</td><td>Correctness</td><td>Component and end-to-end behavior matches stated invariants across normal and edge cases.</td><td>170 checks author-reported; not rerun.</td><td>Commit-bound logs, fixtures, coverage, mutation tests.</td></tr>
+    <tr><td>NFR-02</td><td>Determinism</td><td>Identical inputs and configuration produce the same entities, gates, scores, and ties.</td><td>Reported for rules baseline.</td><td>Seed/config locks and repeatability hashes.</td></tr>
+    <tr><td>NFR-03</td><td>Efficiency</td><td>Blocking and top-k selection reduce unnecessary work without unacceptable recall loss.</td><td>98.6% pair reduction reported.</td><td>Raw pair count, latency, memory, load profile.</td></tr>
+    <tr><td>NFR-04</td><td>Reliability</td><td>Source, storage, and model failures are isolated; mandatory uncertainty fails closed.</td><td>Design intent only.</td><td>Fault injection, recovery objectives, backup/restore drill.</td></tr>
+    <tr><td>NFR-05</td><td>Security</td><td>Least privilege, validated inputs, secret management, protected sessions, dependency hygiene.</td><td>No credentials in submitted paper.</td><td>Threat model, SAST/SCA, authorization and penetration tests.</td></tr>
+    <tr><td>NFR-06</td><td>Privacy</td><td>Purpose limitation, minimization, retention, restriction, deletion, and source-lawfulness are documented.</td><td>Controls represented; author declaration.</td><td>Privacy impact and legal/source-license review.</td></tr>
+    <tr><td>NFR-07</td><td>Fairness and impact</td><td>Affected parties, proxies, subgroups, harm thresholds, and escalation are defined.</td><td>Decision-support scope only.</td><td>Proxy inventory and subgroup outcome analysis.</td></tr>
+    <tr><td>NFR-08</td><td>Explainability</td><td>Users can inspect evidence, gate reasons, score rationale, uncertainty, and model mode.</td><td>Represented at interface level.</td><td>Comprehension and decision-quality study.</td></tr>
+    <tr><td>NFR-09</td><td>Maintainability</td><td>Typed boundaries, modular services, migrations, documentation, and tests support controlled change.</td><td>Architecture author-reported.</td><td>Repository review and maintainability measures.</td></tr>
+    <tr><td>NFR-10</td><td>Reproducibility / monitoring</td><td>Code, data, environment, metrics, lineage, drift, incidents, and rollback are versioned.</td><td>Not established externally.</td><td>Public tag, lockfiles, artifacts, dashboards, runbook.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="appendix-title">Appendix B. Relevance to Graduate Study in Artificial Intelligence</div>
+
+<p>The University of Texas at Austin states that applicants from nontechnical degree backgrounds may be considered when coursework or professional experience demonstrates relevant content knowledge [13], [14]. Its published MSAI preparation areas include discrete mathematics, programming, data structures, algorithms and complexity, introduction to data mining, linear algebra, and probability and statistics [14]. The degree itself includes foundational study in machine learning, deep learning, reinforcement learning, and planning and reasoning, followed by advanced electives [15]. The correspondence below is evidence of applied exposure, not formal course equivalence or a claim that the prototype satisfies an admissions requirement.</p>
+
+<div class="full-width wide-table">
+<table>
+  <caption>Applied competency correspondence and explicit limits.</caption>
+  <thead><tr><th style="width:23%">Area</th><th style="width:47%">Evidence represented in the study</th><th style="width:30%">Limit of the claim</th></tr></thead>
+  <tbody>
+    <tr><td>Discrete mathematics</td><td>Sets, Boolean gate composition, invariants, state transitions, deterministic ordering.</td><td>Applied use only; not the breadth or proof depth of a full course.</td></tr>
+    <tr><td>Programming</td><td>Reported TypeScript/Node.js services, Python evaluation, typed boundaries, tests, error states.</td><td>Repository and code quality were not externally reviewed.</td></tr>
+    <tr><td>Data structures</td><td>Maps, sets, bounded priority structure, relational indexes, natural keys, audit records.</td><td>Selected applied structures, not comprehensive course equivalence.</td></tr>
+    <tr><td>Algorithms and complexity</td><td>Blocking, edit distance, geographic comparison, top-k selection, asymptotic trade-offs.</td><td>No formal correctness proof or full algorithms curriculum.</td></tr>
+    <tr><td>Data mining</td><td>Entity resolution, feature-based prioritization, supervised candidates, leakage-aware validation, NDCG.</td><td>Synthetic descriptive evaluation; no public reproduction.</td></tr>
+    <tr><td>Probability and statistics</td><td>Precision, recall, F1, ranking evaluation, logistic regression, validation design.</td><td>No confidence intervals, hypothesis tests, or full statistical treatment.</td></tr>
+    <tr><td>Linear algebra</td><td>No material prototype-specific claim.</td><td>Must be established separately through formal coursework.</td></tr>
+    <tr><td>Machine learning systems</td><td>Baseline comparison, shadow mode, promotion criteria, data/model documentation, monitoring requirements.</td><td>No production ML deployment or independently tested model pipeline.</td></tr>
+    <tr><td>Ethics and human–AI interaction</td><td>Intended-use limits, provenance, abstention, human authorization, privacy controls, residual-risk analysis.</td><td>No human-subject study, legal opinion, or fairness audit.</td></tr>
+    <tr><td>Deep learning, reinforcement learning, formal planning</td><td>No direct implementation claim.</td><td>These remain learning objectives rather than competencies evidenced by Radar.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The project is most relevant to programming, data structures, algorithms, data mining, machine-learning evaluation, information retrieval, provenance, and responsible AI. It should supplement—not replace—transcripts, formal mathematics evidence, a curriculum vitae, and the statement of purpose.</p>
+
+<div class="appendix-title">Appendix C. Evidence Ledger and Reproduction Checklist</div>
+
+<div class="full-width wide-table">
+<table>
+  <caption>Version-specific evidence ledger for Radar Empresarial Next v1.6.0.</caption>
+  <thead><tr><th style="width:20%">Item</th><th style="width:40%">Available statement or observation</th><th style="width:18%">Evidence level</th><th style="width:22%">Interpretive constraint</th></tr></thead>
+  <tbody>
+    <tr><td>Version</td><td>v1.6.0, supplied by the author</td><td>Author-reported</td><td>Not machine-attested by commit or release manifest</td></tr>
+    <tr><td>Local service</td><td><span class="mono">http://127.0.0.1:3230/</span> returned a Radar login page</td><td>Directly observed</td><td>Loopback only; no external demo</td></tr>
+    <tr><td>Frontend fingerprint</td><td class="mono hash">SHA-256<br>3e8c6826300602d2<wbr>6d6ce42aff74b16b<wbr>1194c3bb0b21a1e2<wbr>e3cd6d9ee5476e59</td><td>Directly observed</td><td>One asset only; not system or source attestation</td></tr>
+    <tr><td>Technology stack</td><td>TypeScript, Node.js, Python, SQLite, scikit-learn</td><td>Author-reported</td><td>No repository or dependency manifest reviewed</td></tr>
+    <tr><td>Entity benchmark</td><td>66 records; 2,145 pairs; P 1.000; R 0.667; F1 0.800; 98.6% avoided</td><td>Author-reported; arithmetic checked</td><td>No raw labels, candidate count, thresholds, or outputs</td></tr>
+    <tr><td>Ranking benchmark</td><td>1,080 rows; 180 companies; rules 0.412 vs supervised 0.378 NDCG@10</td><td>Author-reported</td><td>No exact split, target, gains, features, seeds, or uncertainty</td></tr>
+    <tr><td>Validation commands</td><td class="mono">npm run typecheck;<br>npm test;<br>npm run entity-resolution:public</td><td>Documented</td><td>Not executable from the reviewed files</td></tr>
+    <tr><td>Test summary</td><td>160 Node + 10 Python = 170 passing checks</td><td>Author-reported</td><td>No logs or commit; legacy materials require reconciliation</td></tr>
+    <tr><td>Repository / commit</td><td>No public URL or immutable source commit available</td><td>Absent</td><td>Independent reproduction not established</td></tr>
+    <tr><td>Confidentiality</td><td>Submitted artifact declared free of employer/client confidential data</td><td>Author attestation</td><td>Not an independent historical-file audit</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>C.1 Minimum Public Release Package</h3>
+
+<ol>
+  <li>Sanitized public repository with license, authorship statement, immutable commit/tag, and release manifest.</li>
+  <li>Node and Python lockfiles; operating-system and runtime versions; configuration schema; migrations.</li>
+  <li>Synthetic datasets or generator, fixed seeds, data dictionary, hashes, data card, and lawful-use statement.</li>
+  <li>Exact entity-resolution keys, thresholds, candidate pairs, TP/FP/FN/TN counts, and error examples.</li>
+  <li>Exact ranking partitions, query units, relevance grades, feature definitions, hyperparameters, ties, and raw predictions.</li>
+  <li>One scripted reproduction of tests, tables, and figures with timestamped machine-readable outputs.</li>
+  <li>Locked external test protocol, repeated seeds or uncertainty analysis, calibration where relevant, and subgroup/proxy analysis.</li>
+  <li>Threat model, authorization tests, dependency scan, failure-recovery exercise, privacy assessment, monitoring, and rollback plan.</li>
+</ol>
+
+<p class="small"><b>Evidentiary limitation.</b> In the absence of a public repository and immutable commit, this checklist specifies the conditions required for future independent replication; it does not establish that such replication has already occurred.</p>
+
+</main>
+</body>
+</html>
